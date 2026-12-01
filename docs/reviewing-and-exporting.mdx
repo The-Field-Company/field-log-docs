@@ -38,6 +38,14 @@ From the viewer you can check the file name and size (for example, `84 KB`),
 click **Open original** to open the full image in a new browser tab, or press
 `Esc` / `✕` to close.
 
+### Listen to audio recordings
+
+Audio answers appear in the table as waveform tiles. Click a tile to open the
+audio viewer, where you can play the clip, check its file name and size, and
+click **Open original** to download or open the file in a new tab.
+
+![The audio viewer playing a recording above the Recent Submissions table, with waveform tiles in the Call Recording column](/img/dashboard-audio-viewer.png)
+
 ---
 
 ## Review Tally Counter totals and activity
@@ -70,8 +78,10 @@ The inspector shows:
   forms).
 - **Submitted** — Full date and time of the observation.
 - **Structured payload** — Every recorded key-value field, inline image
-  previews for photo attachments, and `_location` (`latitude`, `longitude`, and
-  `accuracy`) when GPS tracking is active.
+  previews for photo attachments, audio players for recordings, and `_location`
+  (`latitude`, `longitude`, and `accuracy`) when GPS tracking is active.
+
+![The Submission inspector with audio players and Open original links for two recordings](/img/dashboard-audio-inspector.png)
 
 ---
 
@@ -92,9 +102,9 @@ Unzipping the archive gives you a clean, self-contained folder structure:
 ```text
 field-log-trail-camera-log-export-2026-11-12/
 ├── submissions.json   # All observations, timestamps, contributors & GPS coords
-└── images/            # Every confirmed field photo attached to those records
+└── media/             # Every confirmed photo and audio recording attached to those records
 ```
 
-Because `submissions.json` uses standard UTF-8 JSON and `images/` stores the
-original verified image files, your data is never locked in and drops straight
-into any analysis pipeline.
+Because `submissions.json` uses standard UTF-8 JSON and `media/` stores the
+original verified photo and audio files, your data is never locked in and drops
+straight into any analysis pipeline.
