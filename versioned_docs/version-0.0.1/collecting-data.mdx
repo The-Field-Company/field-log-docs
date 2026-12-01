@@ -190,6 +190,104 @@ audio file instead.
 
 ---
 
+## Record or upload video
+
+When a **File Upload** field accepts **Video** (or **Photos and video**, or
+**Photos, audio, and video**), you can attach video clips—trail-camera
+triggers, animal behaviour, a walk-through of a survey site. Each video can be
+up to **1 GB**, in MP4, MOV, or WEBM format.
+
+<Tabs groupId="platform">
+  <TabItem value="web" label="Website" default>
+
+#### Attach a video
+
+1. Click **Choose video** on the field, or drag a clip onto it. On a field that
+   accepts more than one type, the button names them all—for example,
+   **Choose photo, audio, or video**.
+2. The clip appears with its file name, size, and a player. Play it to check
+   you picked the right clip, or click `×` to remove it and choose another.
+
+![A trail-camera clip of elk attached to the Trap Clip field, with its file name, size, and a video player](/img/collect-video-attached.png)
+
+#### Watch the upload
+
+Videos upload when you click **Submit**. A progress bar at the bottom of the
+form shows how far along the upload is—for example, *20% · 56.5 MB / 285.6
+MB*—and the button reads **Uploading…** until it finishes. Keep the page open
+until you see **Submission saved**. If your connection drops for a moment,
+FieldLog retries on its own and picks up where it left off.
+
+![Uploading a 285.6 MB trail-camera clip, with the progress bar at 20% and the Uploading button](/img/collect-video-uploading.png)
+
+In **Advanced (SurveyJS)** surveys, a clip starts uploading as soon as you
+choose it. A progress strip under the page header shows the file name,
+percentage, and size, and the field shows the file name once the upload is
+done.
+
+![A sparrow roost video uploading in a SurveyJS survey, with the progress strip at 71%](/img/collect-video-surveyjs-progress.png)
+
+  </TabItem>
+  <TabItem value="app" label="Mobile app">
+
+#### Record or choose a video
+
+1. Tap **Add video** on the field (or **Add photo or video**, or **Add photo,
+   audio, or video**, on a field that accepts more than one type).
+2. Choose **Record Video** to film with your phone's camera, or **Video
+   Library** to pick a clip that's already on your phone—for example, one copied
+   from a trail camera's memory card.
+3. The first time, allow FieldLog to use your camera or photo library.
+
+The clip appears as a preview card with a thumbnail, its length, file name, and
+size. Clips over 25 MB show *Large video · uploads in the background after you
+submit*.
+
+<div className="phone-shots">
+
+![The Add video sheet offering Record Video and Video Library](/img/collect-video-app-add-video.png)
+
+![A 285.6 MB trail-camera clip of elk in the Trap Clip field, with the Large video note](/img/collect-video-app-large.png)
+
+</div>
+
+#### Check before you submit
+
+Tap the preview card to play the clip in FieldLog. Tap `×` to remove it and
+record or choose another.
+
+<div className="phone-shots">
+
+![The trail-camera clip playing in FieldLog's video player](/img/collect-video-app-player.png)
+
+</div>
+
+#### Submit and keep working
+
+When you tap **Submit**, FieldLog saves your observation straight away and
+uploads the video in the background. The **Submission saved** screen shows the
+upload's progress, then **Uploaded to server** when it's done. You don't have
+to wait: tap **Submit Another** and carry on while the video uploads.
+
+<div className="phone-shots">
+
+![The Submission saved screen uploading PICT0057.mp4, at 55% of 285.6 MB](/img/collect-video-app-uploading.png)
+
+![The Submission saved screen showing Uploaded to server](/img/collect-video-app-uploaded.png)
+
+</div>
+
+  </TabItem>
+</Tabs>
+
+:::note Camera and photo library access
+If you denied access, the mobile app shows *Camera or photo library permission is
+required to attach a video.* Allow access in your phone's settings and try
+again.
+:::
+
+---
+
 ## Working offline in remote areas
 
 Fieldwork rarely happens next to reliable Wi-Fi. When you are **signed in**,
@@ -203,13 +301,58 @@ browser:
 3. **Automatic background sync** — As soon as your phone regains a connection,
    FieldLog uploads all queued observations to the server automatically.
 
-:::info Audio uploads retry on their own
-Audio clips are larger than other answers, so on a weak signal the mobile app
-may save your observation first and finish sending the recording later. If you
-see *"An audio recording in your submission could not be uploaded. It will retry
-automatically."*, there's nothing to do—keep working, and FieldLog keeps
-retrying until the clip is uploaded.
+### Photos, audio, and video on a weak signal
+
+<Tabs groupId="platform">
+  <TabItem value="web" label="Website" default>
+
+The website needs a connection to upload photos, audio, and video. If you
+submit a form with media while offline, FieldLog shows *You are offline. Media
+uploads on web require a connection — use the mobile app for offline media.*
+Use the mobile app when you expect to collect media without a signal.
+
+  </TabItem>
+  <TabItem value="app" label="Mobile app">
+
+The mobile app saves your observation first and uploads its media separately,
+so a large video never holds up the rest of your data:
+
+- Media waits safely on your phone until there's a connection, then uploads
+  automatically.
+- If the signal drops partway through an upload, it resumes from where it
+  stopped instead of starting again.
+- The status pill at the top of the screen shows what's happening—for example
+  **Media 42%** while uploading, **Offline (2)** when files are waiting for a
+  connection, **Wi-Fi wait (1)** when files are waiting for Wi-Fi, or **Media
+  failed (1)** if an upload failed.
+
+#### Upload settings
+
+Tap the status pill (for example, **Online**) to open **Media uploads**. It
+shows whether everything has uploaded—or a **Retry failed** button if something
+didn't—and two settings:
+
+- **Low Coverage Mode** — Sends media in smaller pieces and waits longer before
+  giving up on a slow connection. Turn it on where the signal is weak or
+  patchy; leave it off on a good connection, where it's slower.
+- **Upload media on** — Choose **Any network** (the default), **Wi-Fi only for
+  files over 5 MB** (small files go over mobile data, larger ones wait for
+  Wi-Fi), or **Wi-Fi only**.
+
+<div className="phone-shots">
+
+![The Media uploads sheet showing All media uploaded, Low Coverage Mode, and the Upload media on choices](/img/app-upload-settings.png)
+
+</div>
+
+:::warning Don't sign out with media still waiting
+Signing out deletes any media that hasn't uploaded yet from your phone. FieldLog
+warns you first with **Unsynced media will be lost**—cancel, wait until the
+**Media uploads** sheet shows **All media uploaded**, then sign out.
 :::
+
+  </TabItem>
+</Tabs>
 
 :::tip Add FieldLog to your phone's home screen
 FieldLog is a Progressive Web App (PWA). On iOS Safari (**Share → Add to Home
