@@ -51,6 +51,22 @@ o abrirlo en una nueva pestaña.
 
 ![El visor de audio reproduciendo una grabación sobre la tabla Recent Submissions, con mosaicos de forma de onda en la columna Call Recording](/img/dashboard-audio-viewer.png)
 
+### Ver clips de vídeo
+
+Las respuestas de vídeo aparecen en la tabla como mosaicos con miniatura y un
+botón de reproducción. Haz clic en uno para abrir el visor de vídeo, donde
+puedes reproducir el clip, comprobar su nombre y tamaño, y hacer clic en **Open
+original** para descargarlo o abrirlo en una nueva pestaña.
+
+![El visor de vídeo reproduciendo un clip de cámara trampa de 285.6 MB con alces sobre la tabla Recent Submissions](/img/dashboard-video-viewer.png)
+
+Los vídeos enviados desde la aplicación móvil pueden llegar un poco después que
+la propia observación. Hasta que un clip termina de subirse, su mosaico muestra
+**Pending media upload** o **Uploading…**. Si muestra **Upload failed** o
+**Upload expired**, el archivo no ha llegado: pide al trabajador de campo que
+revise la hoja **Media uploads** en la aplicación y toque **Retry failed** si
+aparece.
+
 ---
 
 ## Revisar totales y actividad en Tally Counter
@@ -84,11 +100,13 @@ El inspector muestra:
   en formularios públicos).
 - **Submitted** — Fecha y hora completas de la observación.
 - **Datos estructurados** — Cada par clave-valor registrado, vistas previas de
-  las fotos adjuntas, reproductores para las grabaciones de audio y el objeto
+  las fotos adjuntas, reproductores para las grabaciones de audio y los vídeos, y el objeto
   `_location` (`latitude`, `longitude` y `accuracy`) cuando el seguimiento GPS
   está activo.
 
 ![El inspector Submission con reproductores de audio y enlaces Open original para dos grabaciones](/img/dashboard-audio-inspector.png)
+
+![El inspector Submission con un reproductor de vídeo y un enlace Open original para un clip de cámara trampa](/img/dashboard-video-inspector.png)
 
 ---
 
@@ -109,10 +127,10 @@ Al descomprimir el archivo obtendrás una estructura limpia y autónoma:
 ```text
 field-log-trail-camera-log-export-2026-11-12/
 ├── submissions.json   # Todas las observaciones, fechas, autores y coordenadas GPS
-└── media/             # Todas las fotos y grabaciones de audio verificadas asociadas
+└── media/             # Todas las fotos, grabaciones de audio y vídeos verificados asociados
 ```
 
 Como `submissions.json` utiliza formato JSON UTF-8 estándar y la carpeta
-`media/` conserva los archivos originales verificados de fotos y audio, tus datos
+`media/` conserva los archivos originales verificados de fotos, audio y vídeo, tus datos
 están siempre listos para integrarse directamente en cualquier flujo de
 análisis.
