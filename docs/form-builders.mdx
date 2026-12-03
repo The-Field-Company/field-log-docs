@@ -12,7 +12,7 @@ and multi-page ecological surveys.
 
 | Builder | Best for | Key capabilities |
 | --- | --- | --- |
-| **Basic (FormKit)** | Everyday field logs, transect sheets, camera-trap records | Fast question list, 16 input types, required validation, **File Upload** for field photos |
+| **Basic (FormKit)** | Everyday field logs, transect sheets, camera-trap records, call surveys | Fast question list, 16 input types, required validation, **File Upload** for field photos and audio recordings |
 | **Tally Counter** | Rapid species counts, point counts, aerial or roadside tallies | One-tap `+1` buttons, nested category groups, **6,400+ built-in wildlife icons** |
 | **Advanced (SurveyJS)** | Detailed multi-page protocols and structured questionnaires | Full-screen drag-and-drop visual studio, multi-page layouts, boolean switches, live preview tab |
 
@@ -35,14 +35,37 @@ observation form.
      **Step**)*
    - **Date & Time**: `Date`, `Time`, `Date & Time`
    - **Choice**: `Dropdown`, `Radio Buttons`, `Checkbox`
-   - **Other**: `Color Picker`, `File Upload` *(for attaching field or
-     camera-trap photos)*
+   - **Other**: `Color Picker`, `File Upload` *(for attaching field photos or
+     audio recordings — see [Collect photos, audio, or
+     both](#collect-photos-audio-or-both))*
 4. Check **Required** if field workers must answer the question before
    submitting.
 5. For **Dropdown** or **Radio Buttons**, click **+ Add choice** to list each
    option, or click `×` beside an option to remove it.
 6. To delete a question, click the `×` button in the top-right corner of that
    question's row.
+
+### Collect photos, audio, or both
+
+When you set a question's **Type** to `File Upload`, an **Accepts** menu
+appears below it. Use it to choose what field workers can attach:
+
+| Accepts | Field workers can | Size limit |
+| --- | --- | --- |
+| **Photos** *(default)* | Take a photo or pick an image (JPG, PNG, WEBP, HEIC) | 10 MB per photo |
+| **Audio** | Record a clip with the microphone, or pick an audio file (M4A, MP3, WAV, OGG, OPUS, WEBM, AAC, FLAC) | 50 MB per recording |
+| **Photos and audio** | Do either of the above in the same field | 10 MB per photo, 50 MB per recording |
+
+![A File Upload question named Call Recording with Accepts set to Audio](/img/builder-file-accepts-audio.png)
+
+For example, a bird call survey might have a required **Call Recording** field
+that accepts **Audio**, plus an optional **Habitat Photo or Audio Note** field
+that accepts **Photos and audio**.
+
+:::note Existing forms
+File Upload questions created before audio support default to **Photos**, so
+existing forms keep working exactly as before.
+:::
 
 ---
 
@@ -104,6 +127,9 @@ rich question types, or visual drag-and-drop layout control.
    more.
 3. Click any question on the canvas to configure its title, choices, validation,
    and layout options in the right-hand properties panel.
+   - For a **File** question, set **Accepts** (under **General**) to
+     **Photos**, **Audio**, or **Photos and audio**. It works exactly like the
+     [Basic builder's Accepts menu](#collect-photos-audio-or-both).
 4. Switch to the **Preview** tab in the top-left corner at any time to test the
    questionnaire interactively.
 5. Click **Done** in the top-right corner to return to FieldLog—your changes are

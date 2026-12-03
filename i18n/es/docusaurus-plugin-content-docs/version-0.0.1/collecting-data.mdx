@@ -2,6 +2,9 @@
 sidebar_position: 6
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Recopilar datos en el campo
 
 Los formularios de FieldLog funcionan en cualquier navegador móvil o de
@@ -94,6 +97,106 @@ ubicación automáticamente:
 
 ---
 
+## Grabar o subir audio
+
+Cuando un campo **File Upload** acepta **Audio** (o **Photos and audio**), puedes
+grabar un clip en el momento —cantos de aves, coros de ranas, notas de voz— o
+adjuntar un archivo de audio que ya tengas. Cada grabación puede ocupar hasta
+**50 MB**.
+
+<Tabs groupId="platform">
+  <TabItem value="web" label="Sitio web" default>
+
+#### Grabar un clip en el navegador
+
+1. Pulsa **Record** junto al campo de audio. La primera vez, permite el acceso
+   al micrófono cuando el navegador lo solicite.
+2. Una barra de grabación sustituye al campo, con un temporizador y una forma de
+   onda en vivo para que compruebes que el micrófono capta sonido.
+   - Pulsa **Pause** para detenerte un momento —por ejemplo, mientras pasa un
+     vehículo— y **Resume** para continuar en el mismo clip.
+   - Pulsa `×` para descartar el clip y empezar de nuevo.
+3. Pulsa **Save** para adjuntar la grabación al campo.
+
+![Grabando el canto de un ave en el campo Call Recording, con temporizador, forma de onda en vivo y botones Pause y Save](/img/collect-audio-recording.png)
+
+#### Adjuntar un archivo de audio existente
+
+Haz clic en **Choose audio file** (o arrastra un archivo sobre el campo) para
+adjuntar una grabación de tu ordenador o teléfono, por ejemplo un clip de una
+grabadora de sonido dedicada. Los formatos admitidos son M4A, MP3, WAV, OGG,
+OPUS, WEBM, AAC y FLAC.
+
+#### Revisar antes de enviar
+
+Cada clip adjunto muestra su nombre, tamaño y un reproductor para que puedas
+escucharlo antes de enviar. Haz clic en `×` para quitar un clip y grabar o
+elegir otro.
+
+![Dos clips de audio adjuntos —una grabación guardada y un archivo WAV subido—, cada uno con su barra de reproducción](/img/collect-audio-attached.png)
+
+  </TabItem>
+  <TabItem value="app" label="Aplicación móvil">
+
+#### Grabar un clip en el teléfono
+
+1. Toca **Add audio** en el campo (o **Add photo or audio** en un campo que
+   acepte ambos).
+2. Elige **Record Audio**. La primera vez, permite que FieldLog use el
+   micrófono.
+3. Observa el temporizador y la forma de onda en vivo mientras grabas.
+   - Toca **Pause** para detener la grabación y **Resume** para continuar en el
+     mismo clip.
+   - Toca **Discard** para descartar el clip y empezar de nuevo.
+4. Toca **Save** para adjuntar la grabación al campo.
+
+<div className="phone-shots">
+
+![La hoja Add audio con las opciones Record Audio y Choose Audio File](/img/collect-audio-app-add-audio.png)
+
+![Grabando un canto en la aplicación móvil con temporizador, forma de onda en vivo y botones Discard, Pause y Save](/img/collect-audio-app-recording.png)
+
+</div>
+
+#### Adjuntar un archivo de audio existente
+
+Toca **Add audio** y luego **Choose Audio File** para elegir una grabación de tu
+teléfono, por ejemplo una hecha con la grabadora de voz. Los formatos admitidos
+son M4A, MP3, WAV, OGG, OPUS, WEBM, AAC y FLAC.
+
+#### Revisar antes de enviar
+
+El clip adjunto muestra su nombre, duración y tamaño. Toca el botón de
+reproducción para escucharlo, o toca `×` para quitarlo y grabar o elegir otro.
+
+Al tocar **Submit**, FieldLog confirma **Submission saved** y muestra
+**Uploaded to server** cuando el teléfono ha enviado la observación.
+
+<div className="phone-shots">
+
+![Una grabación guardada reproduciéndose en el campo Call Recording, con su duración y tamaño](/img/collect-audio-app-attached.png)
+
+![La pantalla Submission saved mostrando Uploaded to server](/img/collect-audio-app-submitted.png)
+
+</div>
+
+  </TabItem>
+</Tabs>
+
+:::tip Termina de grabar antes de enviar
+Si una grabación sigue en curso cuando pulsas **Submit**, FieldLog te pide que
+*guardes o descartes la grabación antes de enviar*, para que nunca pierdas un
+clip por accidente.
+:::
+
+:::note Acceso al micrófono
+Si denegaste el acceso al micrófono, FieldLog muestra un mensaje en lugar de
+grabar. Permite el micrófono en la configuración del navegador o del teléfono y
+vuelve a intentarlo, o adjunta un archivo de audio.
+:::
+
+---
+
 ## Trabajar sin conexión en zonas remotas
 
 El trabajo de campo rara vez ocurre junto a una red Wi-Fi estable. Cuando has
@@ -109,6 +212,14 @@ El trabajo de campo rara vez ocurre junto a una red Wi-Fi estable. Cuando has
 3. **Sincronización automática en segundo plano** — En cuanto el teléfono
    recupera conexión, FieldLog sube automáticamente todas las observaciones
    pendientes al servidor.
+
+:::info Las subidas de audio se reintentan solas
+Los clips de audio ocupan más que otras respuestas, así que con poca cobertura
+la aplicación móvil puede guardar primero tu observación y terminar de enviar la
+grabación más tarde. Si ves *"An audio recording in your submission could not be
+uploaded. It will retry automatically."*, no tienes que hacer nada: sigue
+trabajando y FieldLog seguirá intentándolo hasta que el clip se suba.
+:::
 
 :::tip Instala FieldLog en la pantalla de inicio de tu teléfono
 FieldLog es una aplicación web progresiva (PWA). En Safari para iOS

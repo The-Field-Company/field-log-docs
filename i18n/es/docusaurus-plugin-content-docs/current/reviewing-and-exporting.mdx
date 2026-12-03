@@ -42,6 +42,15 @@ Desde el visor puedes comprobar el nombre y tamaño del archivo (por ejemplo,
 `84 KB`), hacer clic en **Open original** para abrir la imagen original en una
 nueva pestaña o pulsar `Esc` / `✕` para cerrar.
 
+### Escuchar grabaciones de audio
+
+Las respuestas de audio aparecen en la tabla como mosaicos con forma de onda.
+Haz clic en uno para abrir el visor de audio, donde puedes reproducir el clip,
+comprobar su nombre y tamaño, y hacer clic en **Open original** para descargarlo
+o abrirlo en una nueva pestaña.
+
+![El visor de audio reproduciendo una grabación sobre la tabla Recent Submissions, con mosaicos de forma de onda en la columna Call Recording](/img/dashboard-audio-viewer.png)
+
 ---
 
 ## Revisar totales y actividad en Tally Counter
@@ -75,8 +84,11 @@ El inspector muestra:
   en formularios públicos).
 - **Submitted** — Fecha y hora completas de la observación.
 - **Datos estructurados** — Cada par clave-valor registrado, vistas previas de
-  las fotos adjuntas y el objeto `_location` (`latitude`, `longitude` y
-  `accuracy`) cuando el seguimiento GPS está activo.
+  las fotos adjuntas, reproductores para las grabaciones de audio y el objeto
+  `_location` (`latitude`, `longitude` y `accuracy`) cuando el seguimiento GPS
+  está activo.
+
+![El inspector Submission con reproductores de audio y enlaces Open original para dos grabaciones](/img/dashboard-audio-inspector.png)
 
 ---
 
@@ -97,10 +109,10 @@ Al descomprimir el archivo obtendrás una estructura limpia y autónoma:
 ```text
 field-log-trail-camera-log-export-2026-11-12/
 ├── submissions.json   # Todas las observaciones, fechas, autores y coordenadas GPS
-└── images/            # Todas las fotografías de campo verificadas asociadas
+└── media/             # Todas las fotos y grabaciones de audio verificadas asociadas
 ```
 
 Como `submissions.json` utiliza formato JSON UTF-8 estándar y la carpeta
-`images/` conserva los archivos de imagen originales verificados, tus datos
+`media/` conserva los archivos originales verificados de fotos y audio, tus datos
 están siempre listos para integrarse directamente en cualquier flujo de
 análisis.

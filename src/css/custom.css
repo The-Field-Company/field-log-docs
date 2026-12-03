@@ -92,3 +92,21 @@
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
+
+/* Phone screenshots: full-resolution files, shown at phone width side by side. */
+.phone-shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.phone-shots p {
+  margin: 0;
+}
+
+.phone-shots img {
+  width: 260px;
+  max-width: 100%;
+  margin: 0;
+}

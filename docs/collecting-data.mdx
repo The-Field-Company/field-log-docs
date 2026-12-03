@@ -2,6 +2,9 @@
 sidebar_position: 6
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Collecting Data in the Field
 
 FieldLog forms work in any mobile or desktop browser—and keep working when your
@@ -90,6 +93,103 @@ submissions** enabled, FieldLog handles media and coordinates automatically:
 
 ---
 
+## Record or upload audio
+
+When a **File Upload** field accepts **Audio** (or **Photos and audio**), you can
+record a clip on the spot—bird calls, frog choruses, voice notes—or attach an
+audio file you already have. Each recording can be up to **50 MB**.
+
+<Tabs groupId="platform">
+  <TabItem value="web" label="Website" default>
+
+#### Record a clip in your browser
+
+1. Tap **Record** beside the audio field. The first time, allow microphone
+   access when your browser asks.
+2. A recording bar replaces the field, with a timer and a live waveform so you
+   can see the microphone is picking up sound.
+   - Tap **Pause** to stop briefly—for example, while a vehicle passes—and
+     **Resume** to carry on in the same clip.
+   - Tap `×` to discard the clip and start again.
+3. Tap **Save** to attach the recording to the field.
+
+![Recording a bird call in the Call Recording field, showing the timer, live waveform, Pause, and Save buttons](/img/collect-audio-recording.png)
+
+#### Attach an existing audio file
+
+Click **Choose audio file** (or drag a file onto the field) to attach a recording
+from your computer or phone—for example, a clip from a dedicated sound recorder.
+Supported formats are M4A, MP3, WAV, OGG, OPUS, WEBM, AAC, and FLAC.
+
+#### Check before you submit
+
+Every attached clip shows its file name, size, and a player so you can listen
+back before submitting. Click `×` to remove a clip and record or choose another.
+
+![Two attached audio clips—a saved recording and an uploaded WAV file—each with a playback bar](/img/collect-audio-attached.png)
+
+  </TabItem>
+  <TabItem value="app" label="Mobile app">
+
+#### Record a clip on your phone
+
+1. Tap **Add audio** on the field (or **Add photo or audio** on a field that
+   accepts both).
+2. Choose **Record Audio**. The first time, allow FieldLog to use your
+   microphone.
+3. Watch the timer and live waveform while you record.
+   - Tap **Pause** to hold the recording and **Resume** to carry on in the same
+     clip.
+   - Tap **Discard** to throw the clip away and start again.
+4. Tap **Save** to attach the recording to the field.
+
+<div className="phone-shots">
+
+![The Add audio sheet offering Record Audio and Choose Audio File](/img/collect-audio-app-add-audio.png)
+
+![Recording a call in the mobile app with the timer, live waveform, Discard, Pause, and Save](/img/collect-audio-app-recording.png)
+
+</div>
+
+#### Attach an existing audio file
+
+Tap **Add audio**, then **Choose Audio File** to pick a recording from your
+phone—for example, one made with your phone's voice recorder. Supported formats
+are M4A, MP3, WAV, OGG, OPUS, WEBM, AAC, and FLAC.
+
+#### Check before you submit
+
+The attached clip shows its name, length, and size. Tap the play button to
+listen back, or tap `×` to remove it and record or choose another.
+
+When you tap **Submit**, FieldLog confirms **Submission saved**, and shows
+**Uploaded to server** once your phone has sent the observation.
+
+<div className="phone-shots">
+
+![A saved recording playing back in the Call Recording field, showing its length and size](/img/collect-audio-app-attached.png)
+
+![The Submission saved screen showing Uploaded to server](/img/collect-audio-app-submitted.png)
+
+</div>
+
+  </TabItem>
+</Tabs>
+
+:::tip Finish recording before you submit
+If a recording is still in progress when you tap **Submit**, FieldLog asks you to
+*save or discard the recording before submitting*, so you never lose a clip by
+accident.
+:::
+
+:::note Microphone access
+If you denied microphone access, FieldLog shows a message instead of recording.
+Allow the microphone in your browser or phone settings and try again—or attach an
+audio file instead.
+:::
+
+---
+
 ## Working offline in remote areas
 
 Fieldwork rarely happens next to reliable Wi-Fi. When you are **signed in**,
@@ -102,6 +202,14 @@ browser:
    device's local storage with zero lag, even in airplane mode or dead zones.
 3. **Automatic background sync** — As soon as your phone regains a connection,
    FieldLog uploads all queued observations to the server automatically.
+
+:::info Audio uploads retry on their own
+Audio clips are larger than other answers, so on a weak signal the mobile app
+may save your observation first and finish sending the recording later. If you
+see *"An audio recording in your submission could not be uploaded. It will retry
+automatically."*, there's nothing to do—keep working, and FieldLog keeps
+retrying until the clip is uploaded.
+:::
 
 :::tip Add FieldLog to your phone's home screen
 FieldLog is a Progressive Web App (PWA). On iOS Safari (**Share → Add to Home
