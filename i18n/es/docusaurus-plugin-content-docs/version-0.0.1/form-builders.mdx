@@ -12,7 +12,7 @@ fauna con iconos y encuestas ecológicas de varias páginas.
 
 | Constructor | Ideal para | Capacidades clave |
 | --- | --- | --- |
-| **Basic (FormKit)** | Registros diarios de campo, transectos, cámaras trampa, muestreos de cantos | Lista rápida de preguntas, 16 tipos de entrada, campos obligatorios y **File Upload** para fotos y grabaciones de audio |
+| **Basic (FormKit)** | Registros diarios de campo, transectos, cámaras trampa, muestreos de cantos, registros en vídeo | Lista rápida de preguntas, 16 tipos de entrada, campos obligatorios y **File Upload** para fotos, grabaciones de audio y vídeo |
 | **Tally Counter** | Conteos rápidos de especies, puntos de conteo, censos aéreos o en ruta | Botones táctiles `+1`, grupos de categorías anidados y **más de 6.400 iconos de fauna integrados** |
 | **Advanced (SurveyJS)** | Protocolos detallados de varias páginas y cuestionarios complejos | Editor visual a pantalla completa de arrastrar y soltar, páginas múltiples, interruptores Sí/No y pestaña de vista previa |
 
@@ -36,8 +36,8 @@ cómodo de usar en dispositivos móviles.
    - **Date & Time**: `Date`, `Time`, `Date & Time`
    - **Choice**: `Dropdown`, `Radio Buttons`, `Checkbox`
    - **Other**: `Color Picker`, `File Upload` *(para adjuntar fotografías de
-     campo o grabaciones de audio; consulta [Recoger fotos, audio o
-     ambos](#recoger-fotos-audio-o-ambos))*
+     campo, grabaciones de audio o vídeo; consulta [Recoger fotos, audio o
+     vídeo](#recoger-fotos-audio-o-vídeo))*
 4. Marca **Required** si la pregunta debe responderse obligatoriamente antes de
    enviar.
 5. En campos **Dropdown** o **Radio Buttons**, haz clic en **+ Add choice** para
@@ -45,7 +45,7 @@ cómodo de usar en dispositivos móviles.
 6. Para eliminar una pregunta completa, haz clic en el icono `×` arriba a la
    derecha de esa fila.
 
-### Recoger fotos, audio o ambos
+### Recoger fotos, audio o vídeo
 
 Cuando eliges `File Upload` en el **Type** de una pregunta, aparece debajo el
 menú **Accepts**. Úsalo para decidir qué pueden adjuntar los trabajadores de
@@ -55,18 +55,22 @@ campo:
 | --- | --- | --- |
 | **Photos** *(predeterminado)* | Tomar una foto o elegir una imagen (JPG, PNG, WEBP, HEIC) | 10 MB por foto |
 | **Audio** | Grabar un clip con el micrófono o elegir un archivo de audio (M4A, MP3, WAV, OGG, OPUS, WEBM, AAC, FLAC) | 50 MB por grabación |
-| **Photos and audio** | Cualquiera de las dos opciones en el mismo campo | 10 MB por foto, 50 MB por grabación |
+| **Video** | Grabar un clip con la cámara o elegir un archivo de vídeo (MP4, MOV, WEBM) | 1 GB por vídeo |
+| **Photos and audio** | Adjuntar fotos o audio en el mismo campo | 10 MB por foto, 50 MB por grabación |
+| **Photos and video** | Adjuntar fotos o vídeo en el mismo campo | 10 MB por foto, 1 GB por vídeo |
+| **Photos, audio, and video** | Adjuntar cualquiera de los anteriores en el mismo campo | 10 MB por foto, 50 MB por grabación, 1 GB por vídeo |
 
-![Una pregunta File Upload llamada Call Recording con Accepts configurado en Audio](/img/builder-file-accepts-audio.png)
+![Un formulario de cámara trampa con un campo obligatorio Trap Clip configurado en Video y un campo opcional Field Note configurado en Photos, audio, and video](/img/builder-file-accepts-video.png)
 
-Por ejemplo, un muestreo de cantos de aves puede tener un campo obligatorio
-**Call Recording** que acepte **Audio**, y un campo opcional **Habitat Photo or
-Audio Note** que acepte **Photos and audio**.
+Por ejemplo, un registro de cámaras trampa puede tener un campo obligatorio
+**Trap Clip** que acepte **Video**, y un campo opcional **Field Note** que
+acepte **Photos, audio, and video**. Un muestreo de cantos de aves podría tener
+en cambio un campo obligatorio **Call Recording** que acepte **Audio**.
 
 :::note Formularios existentes
-Las preguntas File Upload creadas antes de la compatibilidad con audio usan
-**Photos** de forma predeterminada, así que los formularios existentes siguen
-funcionando igual que antes.
+Las preguntas File Upload creadas antes de la compatibilidad con audio y vídeo
+usan **Photos** de forma predeterminada, así que los formularios existentes
+siguen funcionando igual que antes.
 :::
 
 ---
@@ -134,9 +138,10 @@ controles avanzados o diseño visual de arrastrar y soltar.
    interruptores Sí/No y más.
 3. Haz clic en cualquier pregunta del lienzo para ajustar su título, opciones,
    validaciones y diseño en el panel de propiedades de la derecha.
-   - En una pregunta **File**, configura **Accepts** (en **General**) como
-     **Photos**, **Audio** o **Photos and audio**. Funciona igual que el [menú
-     Accepts del constructor Basic](#recoger-fotos-audio-o-ambos).
+   - En una pregunta **File**, configura **Accepts** (en **General**) con
+     cualquiera de las mismas opciones: **Photos**, **Audio**, **Video** o una
+     combinación. Funciona igual que el [menú Accepts del constructor
+     Basic](#recoger-fotos-audio-o-vídeo).
 4. Cambia a la pestaña **Preview** arriba a la izquierda en cualquier momento
    para probar el cuestionario de forma interactiva.
 5. Haz clic en **Done** arriba a la derecha para volver a FieldLog; todos los
