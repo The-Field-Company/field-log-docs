@@ -197,6 +197,105 @@ vuelve a intentarlo, o adjunta un archivo de audio.
 
 ---
 
+## Grabar o subir vídeo
+
+Cuando un campo **File Upload** acepta **Video** (o **Photos and video**, o
+**Photos, audio, and video**), puedes adjuntar clips de vídeo: disparos de
+cámaras trampa, comportamiento animal o un recorrido por un sitio de muestreo.
+Cada vídeo puede ocupar hasta **1 GB**, en formato MP4, MOV o WEBM.
+
+<Tabs groupId="platform">
+  <TabItem value="web" label="Sitio web" default>
+
+#### Adjuntar un vídeo
+
+1. Haz clic en **Choose video** en el campo o arrastra un clip sobre él. En un
+   campo que acepta varios tipos, el botón los nombra todos, por ejemplo
+   **Choose photo, audio, or video**.
+2. El clip aparece con su nombre, tamaño y un reproductor. Reprodúcelo para
+   comprobar que elegiste el clip correcto, o haz clic en `×` para quitarlo y
+   elegir otro.
+
+![Un clip de cámara trampa con alces adjunto al campo Trap Clip, con su nombre, tamaño y un reproductor de vídeo](/img/collect-video-attached.png)
+
+#### Seguir la subida
+
+Los vídeos se suben al hacer clic en **Submit**. Una barra de progreso en la
+parte inferior del formulario muestra cuánto se ha subido —por ejemplo, *20% ·
+56.5 MB / 285.6 MB*— y el botón indica **Uploading…** hasta que termina. Deja
+la página abierta hasta que veas **Submission saved**. Si la conexión se corta
+un momento, FieldLog vuelve a intentarlo solo y continúa donde lo dejó.
+
+![Subiendo un clip de cámara trampa de 285.6 MB, con la barra de progreso al 20% y el botón Uploading](/img/collect-video-uploading.png)
+
+En las encuestas **Advanced (SurveyJS)**, el clip empieza a subirse en cuanto
+lo eliges. Una franja de progreso bajo la cabecera de la página muestra el
+nombre del archivo, el porcentaje y el tamaño, y el campo muestra el nombre del
+archivo cuando termina la subida.
+
+![Un vídeo de un dormidero de gorriones subiéndose en una encuesta SurveyJS, con la franja de progreso al 71%](/img/collect-video-surveyjs-progress.png)
+
+  </TabItem>
+  <TabItem value="app" label="Aplicación móvil">
+
+#### Grabar o elegir un vídeo
+
+1. Toca **Add video** en el campo (o **Add photo or video**, o **Add photo,
+   audio, or video**, en un campo que acepte varios tipos).
+2. Elige **Record Video** para grabar con la cámara del teléfono, o **Video
+   Library** para elegir un clip que ya tengas en el teléfono, por ejemplo uno
+   copiado de la tarjeta de memoria de una cámara trampa.
+3. La primera vez, permite que FieldLog use la cámara o la galería.
+
+El clip aparece como una tarjeta de vista previa con una miniatura, su
+duración, nombre y tamaño. Los clips de más de 25 MB muestran *Large video ·
+uploads in the background after you submit*.
+
+<div className="phone-shots">
+
+![La hoja Add video con las opciones Record Video y Video Library](/img/collect-video-app-add-video.png)
+
+![Un clip de cámara trampa de 285.6 MB con alces en el campo Trap Clip, con el aviso Large video](/img/collect-video-app-large.png)
+
+</div>
+
+#### Revisar antes de enviar
+
+Toca la tarjeta de vista previa para reproducir el clip en FieldLog. Toca `×`
+para quitarlo y grabar o elegir otro.
+
+<div className="phone-shots">
+
+![El clip de cámara trampa reproduciéndose en el reproductor de vídeo de FieldLog](/img/collect-video-app-player.png)
+
+</div>
+
+#### Enviar y seguir trabajando
+
+Al tocar **Submit**, FieldLog guarda tu observación al instante y sube el vídeo
+en segundo plano. La pantalla **Submission saved** muestra el progreso de la
+subida y luego **Uploaded to server** cuando termina. No tienes que esperar:
+toca **Submit Another** y sigue trabajando mientras se sube el vídeo.
+
+<div className="phone-shots">
+
+![La pantalla Submission saved subiendo PICT0057.mp4, al 55% de 285.6 MB](/img/collect-video-app-uploading.png)
+
+![La pantalla Submission saved mostrando Uploaded to server](/img/collect-video-app-uploaded.png)
+
+</div>
+
+  </TabItem>
+</Tabs>
+
+:::note Acceso a la cámara y la galería
+Si denegaste el acceso, la aplicación móvil muestra *Camera or photo library
+permission is required to attach a video.* Permite el acceso en los ajustes del
+teléfono y vuelve a intentarlo.
+:::
+
+---
+
 ## Trabajar sin conexión en zonas remotas
 
 El trabajo de campo rara vez ocurre junto a una red Wi-Fi estable. Cuando has
@@ -213,13 +312,62 @@ El trabajo de campo rara vez ocurre junto a una red Wi-Fi estable. Cuando has
    recupera conexión, FieldLog sube automáticamente todas las observaciones
    pendientes al servidor.
 
-:::info Las subidas de audio se reintentan solas
-Los clips de audio ocupan más que otras respuestas, así que con poca cobertura
-la aplicación móvil puede guardar primero tu observación y terminar de enviar la
-grabación más tarde. Si ves *"An audio recording in your submission could not be
-uploaded. It will retry automatically."*, no tienes que hacer nada: sigue
-trabajando y FieldLog seguirá intentándolo hasta que el clip se suba.
+### Fotos, audio y vídeo con poca cobertura
+
+<Tabs groupId="platform">
+  <TabItem value="web" label="Sitio web" default>
+
+El sitio web necesita conexión para subir fotos, audio y vídeo. Si envías un
+formulario con archivos multimedia sin conexión, FieldLog muestra *You are
+offline. Media uploads on web require a connection — use the mobile app for
+offline media.* Usa la aplicación móvil cuando prevés recoger archivos
+multimedia sin señal.
+
+  </TabItem>
+  <TabItem value="app" label="Aplicación móvil">
+
+La aplicación móvil guarda primero tu observación y sube sus archivos
+multimedia por separado, así que un vídeo grande nunca retrasa el resto de tus
+datos:
+
+- Los archivos esperan seguros en tu teléfono hasta que haya conexión y luego
+  se suben automáticamente.
+- Si la señal se corta a mitad de una subida, se reanuda donde se quedó en vez
+  de empezar de nuevo.
+- La etiqueta de estado de la parte superior de la pantalla muestra qué está
+  pasando, por ejemplo **Media 42%** mientras sube, **Offline (2)** cuando hay
+  archivos esperando conexión, **Wi-Fi wait (1)** cuando esperan Wi-Fi o
+  **Media failed (1)** si falló una subida.
+
+#### Ajustes de subida
+
+Toca la etiqueta de estado (por ejemplo, **Online**) para abrir **Media
+uploads**. Muestra si todo se ha subido —o un botón **Retry failed** si algo
+falló— y dos ajustes:
+
+- **Low Coverage Mode** — Envía los archivos en partes más pequeñas y espera
+  más antes de dar por perdida una conexión lenta. Actívalo donde la señal sea
+  débil o intermitente; déjalo desactivado con buena conexión, donde es más
+  lento.
+- **Upload media on** — Elige **Any network** (predeterminado), **Wi-Fi only
+  for files over 5 MB** (los archivos pequeños se envían con datos móviles y los
+  grandes esperan al Wi-Fi) o **Wi-Fi only**.
+
+<div className="phone-shots">
+
+![La hoja Media uploads mostrando All media uploaded, Low Coverage Mode y las opciones de Upload media on](/img/app-upload-settings.png)
+
+</div>
+
+:::warning No cierres sesión con archivos pendientes
+Cerrar sesión borra del teléfono los archivos multimedia que aún no se han
+subido. FieldLog te avisa antes con **Unsynced media will be lost**: cancela,
+espera a que la hoja **Media uploads** muestre **All media uploaded** y después
+cierra sesión.
 :::
+
+  </TabItem>
+</Tabs>
 
 :::tip Instala FieldLog en la pantalla de inicio de tu teléfono
 FieldLog es una aplicación web progresiva (PWA). En Safari para iOS
